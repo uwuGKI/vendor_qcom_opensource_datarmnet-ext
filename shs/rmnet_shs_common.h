@@ -1,3 +1,5 @@
+#include <net/netdev_rx_queue.h>
+#include <net/rps.h>
 /* Copyright (c) 2020 The Linux Foundation. All rights reserved.
  * Copyright (c) 2022 Qualcomm Innovation Center, Inc. All rights reserved.
  *

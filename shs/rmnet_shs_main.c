@@ -1,3 +1,4 @@
+#include <net/gso.h>
 /* Copyright (c) 2018-2021 The Linux Foundation. All rights reserved.
  * Copyright (c) 2022-2023 Qualcomm Innovation Center, Inc. All rights reserved.
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
@@ -651,16 +652,12 @@ DATARMNET758a55f103);DATARMNET371703c28d();schedule_work(&DATARMNET4b39dc1574->
 DATARMNET33110a3ff5);return ret;}void DATARMNETe1f95274f1(void){int i;for(i=
 (0xd2d+202-0xdf7);i<DATARMNETc6782fed88;i++){DATARMNETecc0627c70.
 DATARMNET132b9c7dc4[i].DATARMNET42c3ecbd5e=i;INIT_WORK(&DATARMNETecc0627c70.
-DATARMNET132b9c7dc4[i].DATARMNET33110a3ff5,DATARMNET056c939591);hrtimer_init(&
-DATARMNETecc0627c70.DATARMNET132b9c7dc4[i].DATARMNET758a55f103,CLOCK_MONOTONIC,
-HRTIMER_MODE_REL);DATARMNETecc0627c70.DATARMNET132b9c7dc4[i].DATARMNET758a55f103
-.function=DATARMNET4ce9744605;}hrtimer_init(&DATARMNETecc0627c70.
-DATARMNET6fd692fc7a,CLOCK_MONOTONIC,HRTIMER_MODE_REL);DATARMNETecc0627c70.
-DATARMNET6fd692fc7a.function=DATARMNET0a73c53ae6;hrtimer_init(&
-DATARMNETecc0627c70.DATARMNET645fb3b468,CLOCK_MONOTONIC,HRTIMER_MODE_REL);
-DATARMNETecc0627c70.DATARMNET645fb3b468.function=DATARMNETc2b0dbbb32;
-hrtimer_init(&DATARMNETecc0627c70.hrtimer_wake,CLOCK_MONOTONIC,HRTIMER_MODE_REL)
-;DATARMNETecc0627c70.hrtimer_wake.function=DATARMNET2ba63fbd90;INIT_WORK(&
+DATARMNET132b9c7dc4[i].DATARMNET33110a3ff5,DATARMNET056c939591);hrtimer_setup(&
+DATARMNETecc0627c70.DATARMNET132b9c7dc4[i].DATARMNET758a55f103, DATARMNET4ce9744605, CLOCK_MONOTONIC, HRTIMER_MODE_REL);}hrtimer_setup(&DATARMNETecc0627c70.
+DATARMNET6fd692fc7a, DATARMNET0a73c53ae6, CLOCK_MONOTONIC, HRTIMER_MODE_REL);hrtimer_setup(&
+DATARMNETecc0627c70.DATARMNET645fb3b468, DATARMNETc2b0dbbb32, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+
+hrtimer_setup(&DATARMNETecc0627c70.hrtimer_wake, DATARMNET2ba63fbd90, CLOCK_MONOTONIC, HRTIMER_MODE_REL);INIT_WORK(&
 shs_rx_work.DATARMNET33110a3ff5,DATARMNETa7afc8cdaa);}unsigned int 
 DATARMNET02cdd9b125(void){unsigned int DATARMNET9f4bc49c6f=DATARMNET12565c8f98;
 int i;DATARMNET12565c8f98=(0xd2d+202-0xdf7);for(i=(0xd2d+202-0xdf7);i<
@@ -670,9 +667,7 @@ cancel_work_sync(&DATARMNETecc0627c70.DATARMNET132b9c7dc4[i].DATARMNET33110a3ff5
 ;}int DATARMNET82e88dbb56(struct sk_buff_head*list,int cpu){struct sk_buff*skb;
 struct softnet_data*DATARMNETe95ad852b4=&per_cpu(softnet_data,cpu);rtnl_lock();
 while((skb=skb_dequeue_tail(list))!=NULL){if(rmnet_is_real_dev_registered(skb->
-dev)){DATARMNET68d84e7b98[DATARMNETf8de7cb644]++;atomic_long_inc(&skb->dev->
-rx_dropped);input_queue_head_incr(DATARMNETe95ad852b4);DATARMNETe95ad852b4->
-dropped++;kfree_skb(skb);}}rtnl_unlock();return(0xd2d+202-0xdf7);}static int 
+dev)){DATARMNET68d84e7b98[DATARMNETf8de7cb644]++;dev_core_stats_rx_dropped_inc(skb->dev);rps_input_queue_head_incr(DATARMNETe95ad852b4);numa_drop_add(&DATARMNETe95ad852b4->drop_counters, 1);kfree_skb(skb);}}rtnl_unlock();return(0xd2d+202-0xdf7);}static int 
 DATARMNET2aa4ef6ff9(struct notifier_block*DATARMNETea991f24f2,unsigned long 
 DATARMNET7ee7b05b93,void*DATARMNETe53e117dd2){int DATARMNETc3193054f2,
 DATARMNET25fc1e341e,cpu;int*DATARMNETc628e18b55=(int*)DATARMNETe53e117dd2;struct

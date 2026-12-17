@@ -99,3 +99,5 @@ DATARMNETcae9c64c41={.notifier_call=DATARMNET7dec24813e,.priority=
 ,__func__);unregister_netdevice_notifier(&DATARMNETcae9c64c41);}struct 
 DATARMNET70f3b87b5d*DATARMNETc2a630b113(void){return DATARMNETe05748b000;}
 module_init(DATARMNETb1c42acd9c);module_exit(DATARMNET0f6d85e415);
+
+MODULE_IMPORT_NS("DMA_BUF");
