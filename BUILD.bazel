@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: GPL-2.0
+
+load("//build/kernel/kleaf:kernel.bzl", "kernel_module")
+
+package(default_visibility = ["//visibility:public"])
+
+kernel_module(
+    name = "datarmnet_ext_modules",
+    srcs = glob([
+        "Kbuild",
+        "Makefile",
+        "offload/**",
+        "shs/**",
+    ]) + [
+        "//vendor/qcom/opensource/datarmnet:datarmnet_headers",
+        "//vendor/qcom/opensource/platform-drivers:conn_compat_sources",
+        "//vendor/qcom/opensource/platform-drivers:shared_compat_sources",
+    ],
+    outs = [
+        "offload/rmnet_offload.ko",
+        "shs/rmnet_shs.ko",
+    ],
+    kernel_build = "//device/oneplus/aston:aston_kernel",
+    makefile = ["Makefile"],
+    deps = [
+        "//vendor/qcom/opensource/dataipa:dataipa_modules",
+        "//vendor/qcom/opensource/datarmnet:datarmnet_modules",
+        "//vendor/qcom/opensource/platform-drivers:clk-qcom",
+        "//vendor/qcom/opensource/platform-drivers:pinctrl-msm",
+        "//vendor/qcom/opensource/platform-drivers:qcom-dma-heaps",
+        "//vendor/qcom/opensource/platform-drivers:qcom_rpmh",
+        "//vendor/qcom/opensource/platform-drivers:platform_modules",
+    ],
+)

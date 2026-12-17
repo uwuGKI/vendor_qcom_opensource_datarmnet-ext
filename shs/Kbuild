@@ -1,4 +1,4 @@
-PD_ROOT := $(abspath $(src)/../../../)
+PD_ROOT := $(abspath $(src)/../../platform-drivers)
 # SPDX-License-Identifier: GPL-2.0
 LINUXINCLUDE := -I$(PD_ROOT)/include/conn_compat/override_inc -I$(PD_ROOT)/include/conn_compat/override_inc/uapi -I$(PD_ROOT)/include/shared_compat/gunyah_override_inc -I$(PD_ROOT)/include/shared_compat/gunyah_override_inc/uapi $(LINUXINCLUDE)
 K618_COMMON_FLAGS := -include $(PD_ROOT)/include/shared_compat/k618_compat.h \
